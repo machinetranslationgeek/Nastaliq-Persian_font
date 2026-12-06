@@ -27,13 +27,13 @@ patch_font_xml() {
     if grep -q 'lang="und-Ethi"' "$temp_file"; then
         sed -i '/lang="und-Ethi"/i \
     <family lang="fa-Arab" variant="elegant"> \
-        <font weight="400" style="normal" postScriptName="IranNastaliq-Web">IranNastaliq-Web.ttf</font> \
+        <font weight="400" style="normal" postScriptName="IranNastaliq">IranNastaliq.ttf</font> \
     </family>' "$temp_file"
     # Method 2: Insert after fallback fonts comment
     elif grep -q '<!-- fallback fonts -->' "$temp_file"; then
         sed -i '/<!-- fallback fonts -->/a \
     <family lang="fa-Arab" variant="elegant"> \
-        <font weight="400" style="normal">IranNastaliq-Web.ttf</font> \
+        <font weight="400" style="normal">IranNastaliq.ttf</font> \
     </family>' "$temp_file"
     fi
     
@@ -41,7 +41,7 @@ patch_font_xml() {
     if ! grep -q 'lang="fa-Arab"' "$temp_file"; then
         sed -i '/<\/familyset>/i \
     <family lang="fa-Arab" variant="elegant"> \
-        <font weight="400" style="normal" postScriptName="IranNastaliq-Web">IranNastaliq-Web.ttf</font> \
+        <font weight="400" style="normal" postScriptName="IranNastaliq">IranNastaliq.ttf</font> \
     </family>' "$temp_file"
     fi
     
